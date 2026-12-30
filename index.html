@@ -25,7 +25,7 @@ dialog{border:0;padding:0;width:min(720px,calc(100vw - 32px));max-height:86vh}di
 <main class="w">
 <header><h1>AIスキルチェック</h1>
 <p>制作メンバーにご応募いただいた方へ、面談の前にお願いしているチェックです。普段どのようにAIを使って制作しているかを教えてください。</p>
-<div class="note"><ul><li>所要時間の目安は30分です。制限時間はありません。</li><li>入力した内容は、このブラウザに自動で保存されます。途中で閉じても続きから書けます。</li><li>調べながら答えていただいて構いません。AIの回答をそのまま貼らず、ご自身の経験をもとに書いてください。</li><li>面談では、ここに書いていただいた内容をもとにお話を伺います。</li></ul></div></header>
+<div class="note"><ul><li>所要時間の目安は20分です。制限時間はありません。</li><li>入力した内容は、このブラウザに自動で保存されます。途中で閉じても続きから書けます。</li><li>文章のうまさは見ていません。短くて構わないので、ご自身の言葉で書いてください。</li><li>面談では、画面を共有しながら、ここに書いていただいた内容を伺います。</li></ul></div></header>
 <form id="f" novalidate></form>
 <div class="end"><p>すべて入力できたら、回答をまとめてください。</p><div class="r"><button class="k" id="go" type="button">回答をまとめる</button><button id="cl" type="button">入力をすべて消す</button></div><p class="er" id="ge" role="alert"></p></div>
 </main>
@@ -40,25 +40,23 @@ const Q=[
  {k:'freq',t:'radio',l:'エージェントを使う頻度',o:['ほぼ毎日','週に数回','月に数回','使っていない']},
  {k:'task',t:'area',l:'直近1か月で、AIに任せた制作の仕事を1つ教えてください',s:'何を頼んだか、うまくいかなかった所、自分の手で直した所を書いてください。',c:200}]},
 {h:'2. AIを使って作ったもの',p:'1つ以上、3つまで。ホームページやLPなど、Webで見られるものがあれば優先してください。PDFや画像は、Googleドライブなどに置いて共有リンクを載せてください（「リンクを知っている全員が閲覧可」に設定をお願いします）。公開の許可がない案件は載せないでください。',works:3},
-{h:'3. AIエージェントの仕組み',p:'短い記述問題です。正確な用語よりも、実際にどう使っているかを知りたいです。',q:[
- {k:'md',t:'area',l:'CLAUDE.md や AGENTS.md のような .md ファイルは、何のために置きますか？',s:'ご自身なら何を書き、何を書かないかも教えてください。',c:150},
- {k:'model',t:'area',l:'AIのモデルは、どのように使い分けていますか？',s:'性能の高いモデルと軽いモデルについて、どんな作業にどちらを使うかと、その理由を書いてください。',c:150},
- {k:'local',t:'area',l:'エージェントにパソコンの中のファイルを触らせるのと、ブラウザのチャットで使うのとでは、何が違いますか？',s:'できることの違いと、触らせるときに気をつけていることを書いてください。',c:150},
- {k:'ctx',t:'area',l:'やり取りが長くなり、最初に伝えた決まりをAIが守らなくなりました。なぜ起きて、どう対処しますか？',c:150},
- {k:'check',t:'area',l:'エージェントから「LPの修正が終わりました。確認済みです」と報告が来ました。提出する前に、何をどう確かめますか？',c:150}]}];
+{h:'3. 普段の使い方',p:'実際に使っているものを見せてください。パスワードやお客様の情報は、消すか隠してから載せてください。',q:[
+ {k:'md',t:'area',l:'CLAUDE.md や AGENTS.md など、AIに決まりを伝えるファイルの中身を一部貼ってください',s:'10行ほどで構いません。その中から1つ選び、なぜその決まりを入れたのかも書いてください。使っていない場合は「なし」と書いてください。'},
+ {k:'shot',t:'url',l:'エージェントがパソコンの中のファイルを編集している画面のURL',s:'スクリーンショットをGoogleドライブなどに置いて、共有リンクを載せてください。過去の作業の画面で構いません。'},
+ {k:'model',t:'text',l:'その作業で使ったモデルと、選んだ理由',s:'一言で構いません。'}]}];
 const F=document.querySelector('#f'),$=s=>document.querySelector(s),K='ai-skill-check',E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const RQ='<span class="rq">必須</span>',items=[];
 const field=q=>{items.push(q);const id='q-'+q.k;
  if(q.t=='radio'||q.t=='check')return `<fieldset class="q" data-k="${q.k}"><legend>${q.l}${RQ}</legend>${q.s?`<small>${q.s}</small>`:''}<div class="op">${q.o.map(o=>`<label><input type="${q.t=='radio'?'radio':'checkbox'}" name="${q.k}" value="${o}">${o}</label>`).join('')}</div>${q.o.includes('その他')?`<input class="ot" type="text" name="${q.k}_other" placeholder="その他の名前" aria-label="その他の名前" hidden>`:''}</fieldset>`;
- return `<div class="q" data-k="${q.k}"><label for="${id}">${q.l}${RQ}</label>${q.s?`<small>${q.s}</small>`:''}${q.t=='area'?`<textarea id="${id}" name="${q.k}"></textarea><p class="ct"><span>0</span>字（目安 ${q.c}字以上）</p>`:`<input id="${id}" type="${q.t}" name="${q.k}" autocomplete="${q.t=='email'?'email':'name'}">`}</div>`};
+ return `<div class="q" data-k="${q.k}"><label for="${id}">${q.l}${RQ}</label>${q.s?`<small>${q.s}</small>`:''}${q.t=='area'?`<textarea id="${id}" name="${q.k}"></textarea>${q.c?`<p class="ct"><span>0</span>字（目安 ${q.c}字以上）</p>`:''}`:`<input id="${id}" type="${q.t}" name="${q.k}" ${q.t=='url'?'placeholder="https://" inputmode="url"':q.k=='name'?'autocomplete="name"':q.k=='mail'?'autocomplete="email"':''}>`}</div>`};
 const KD=['ホームページ','LP','Webアプリ・ツール','資料・PDF','画像・動画','その他'];
 const work=i=>`<div class="wk" data-w="${i}"><h3>${i}つ目${i==1?RQ:'（任意）'}</h3>${[['url','URL',`<input id="w${i}url" type="url" name="w${i}_url" placeholder="https://" inputmode="url">`],['kind','種類',`<select id="w${i}kind" name="w${i}_kind"><option value="">選んでください</option>${KD.map(k=>`<option>${k}</option>`).join('')}</select>`],['ai','使ったAI・エージェント',`<input id="w${i}ai" type="text" name="w${i}_ai">`],['role','AIに任せた所と、自分でやった所',`<textarea id="w${i}role" name="w${i}_role"></textarea>`]].map(([k,l,h])=>`<div class="f" data-f="w${i}_${k}"><label for="w${i}${k}">${l}</label>${h}</div>`).join('')}</div>`;
 F.innerHTML=Q.map(s=>`<section><h2>${s.h}</h2>${s.p?`<p>${s.p}</p>`:''}${s.works?[1,2,3].map(work).join(''):s.q.map(field).join('')}</section>`).join('');
 const V=n=>{const e=F.elements[n];if(!e)return'';if(e.length&&e[0]&&e[0].type=='checkbox')return[...e].filter(x=>x.checked).map(x=>x.value).join('、');return(e.value||'').trim()};
 const wv=i=>['url','kind','ai','role'].map(k=>V(`w${i}_${k}`)),okU=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)&&x.hostname.includes('.')}catch(e){return false}};
-function errs(){const r=[];for(const q of items){const v=V(q.k);if(!v)r.push([q.k,q.o?'選んでください。':'入力してください。']);else if(q.t=='email'&&!/^\S+@\S+\.\S+$/.test(v))r.push([q.k,'メールアドレスの形を確かめてください。']);else if(v.includes('その他')&&q.o&&!V(q.k+'_other'))r.push([q.k,'その他の名前を入力してください。']);else if(q.k=='agent'&&v.includes('使っていない')&&v!='使っていない')r.push([q.k,'「使っていない」は、ほかと一緒に選べません。'])}
+function errs(){const r=[];for(const q of items){const v=V(q.k);if(!v)r.push([q.k,q.o?'選んでください。':'入力してください。']);else if(q.t=='email'&&!/^\S+@\S+\.\S+$/.test(v))r.push([q.k,'メールアドレスの形を確かめてください。']);else if(q.t=='url'&&!okU(v))r.push([q.k,'https:// から始まるURLを入力してください。']);else if(v.includes('その他')&&q.o&&!V(q.k+'_other'))r.push([q.k,'その他の名前を入力してください。']);else if(q.k=='agent'&&v.includes('使っていない')&&v!='使っていない')r.push([q.k,'「使っていない」は、ほかと一緒に選べません。'])}
  for(const i of[1,2,3]){const w=wv(i);if(i>1&&!w.some(Boolean))continue;['url','kind','ai','role'].forEach((k,j)=>{if(!w[j])r.push([`w${i}_${k}`,k=='kind'?'選んでください。':'入力してください。']);else if(k=='url'&&!okU(w[j]))r.push([`w${i}_url`,'https:// から始まるURLを入力してください。'])})}return r}
-function upd(){F.querySelectorAll('.ot').forEach(e=>{e.hidden=!V(e.name.replace('_other','')).includes('その他')});F.querySelectorAll('.q textarea').forEach(t=>t.parentNode.querySelector('.ct span').textContent=[...t.value.trim()].length);
+function upd(){F.querySelectorAll('.ot').forEach(e=>{e.hidden=!V(e.name.replace('_other','')).includes('その他')});F.querySelectorAll('.q textarea').forEach(t=>{const c=t.parentNode.querySelector('.ct span');if(c)c.textContent=[...t.value.trim()].length});
  const all=items.length+4,bad=new Set(errs().map(e=>e[0]).filter(k=>!/^w[23]_/.test(k))).size;$('#n').textContent=`回答 ${all-bad} / ${all}`;$('#g').max=all;$('#g').value=all-bad}
 const save=()=>{const o={};for(const e of F.elements){if(!e.name)continue;if(e.type=='checkbox')(o[e.name]??=[]),e.checked&&o[e.name].push(e.value);else if(e.type=='radio'){if(e.checked)o[e.name]=e.value}else o[e.name]=e.value}try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 try{const o=JSON.parse(localStorage.getItem(K)||'{}');for(const e of F.elements)if(e.name in o){if(e.type=='checkbox')e.checked=o[e.name].includes(e.value);else if(e.type=='radio')e.checked=o[e.name]==e.value;else e.value=o[e.name]}}catch(e){}
