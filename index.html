@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>AIスキルチェック｜制作メンバー応募</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:76px}body{margin:0;background:#fff;color:#1c1c1c;font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:auto-phrase}
+.w{max-width:760px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d5d5d5}.bar .w{display:flex;align-items:center;gap:16px;height:56px;font-size:14px}.bar b{white-space:nowrap}.bar progress{flex:1;height:6px;appearance:none;border:0;background:#e4e4e4}.bar progress::-webkit-progress-bar{background:#e4e4e4}.bar progress::-webkit-progress-value{background:#1f4e8c}.bar progress::-moz-progress-bar{background:#1f4e8c}
+header{padding:72px 0 40px}h1{font-size:34px;line-height:1.4;margin:0 0 20px}header p{margin:0 0 12px}
+.note{border:1px solid #cfcfcf;padding:20px 24px;margin:28px 0 0}.note ul{margin:0;padding-left:1.2em}.note li{margin:4px 0}
+section{padding:56px 0 24px;border-top:1px solid #1c1c1c;margin-top:40px}h2{font-size:25px;line-height:1.5;margin:0 0 8px}h2+.q{margin-top:24px}section>p{margin:0 0 32px;color:#4a4a4a}
+.q{margin:0 0 44px;border:0;padding:0;min-width:0}.q>legend,.q>label{display:block;font-weight:700;font-size:17px;line-height:1.7;padding:0;margin:0 0 6px}.q small{display:block;font-size:14px;color:#555;margin:0 0 12px;line-height:1.75}
+.rq{font-size:12px;color:#a3241b;font-weight:400;margin-left:8px;white-space:nowrap}
+input[type=text],input[type=email],input[type=url],textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8a8a;border-radius:4px;padding:10px 12px}textarea{display:block;min-height:150px;resize:vertical}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{border:1px solid #8a8a8a;border-radius:4px;padding:8px 14px;cursor:pointer;font-size:15px;display:flex;gap:8px;align-items:center}.op label:has(:checked){border-color:#1f4e8c;box-shadow:inset 0 0 0 1px #1f4e8c;background:#f1f5fa}.op input{accent-color:#1f4e8c;margin:0}
+.ot{margin-top:10px}.ct{font-size:13px;color:#555;text-align:right;margin:4px 0 0}
+.wk{border:1px solid #cfcfcf;padding:24px;margin:0 0 20px}.wk h3{font-size:17px;margin:0 0 16px}.wk .f{margin:0 0 18px}.wk .f:last-child{margin:0}.wk .f>label{display:block;font-size:14.5px;font-weight:700;margin:0 0 6px}.wk textarea{min-height:110px}
+.bad input,.bad textarea,.bad select,.bad .op label{border-color:#a3241b}.er{color:#a3241b;font-size:14px;margin:6px 0 0}
+button{font:inherit;font-weight:700;border:1px solid #1c1c1c;background:#fff;color:#1c1c1c;border-radius:4px;padding:11px 22px;cursor:pointer}button.k{background:#1c1c1c;color:#fff}
+.end{border-top:1px solid #1c1c1c;margin-top:40px;padding:48px 0 96px}.end .r{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+dialog{border:0;padding:0;width:min(720px,calc(100vw - 32px));max-height:86vh}dialog::backdrop{background:rgba(0,0,0,.5)}dialog>div{padding:28px}dialog h2{font-size:21px}dialog textarea{min-height:44vh;font-size:14px;margin:16px 0}
+:focus-visible{outline:3px solid #6f9fd8;outline-offset:2px}
+@media(max-width:600px){.w{padding:0 18px}header{padding:44px 0 24px}h1{font-size:27px}h2{font-size:22px}.note,.wk{padding:18px}.op label{width:100%}}
+</style></head><body>
+<div class="bar"><div class="w"><b id="n">回答 0 / 0</b><progress id="g" value="0" max="1" aria-label="回答の進み具合"></progress></div></div>
+<main class="w">
+<header><h1>AIスキルチェック</h1>
+<p>制作メンバーにご応募いただいた方へ、面談の前にお願いしているチェックです。普段どのようにAIを使って制作しているかを教えてください。</p>
+<div class="note"><ul><li>所要時間の目安は30分です。制限時間はありません。</li><li>入力した内容は、このブラウザに自動で保存されます。途中で閉じても続きから書けます。</li><li>調べながら答えていただいて構いません。AIの回答をそのまま貼らず、ご自身の経験をもとに書いてください。</li><li>面談では、ここに書いていただいた内容をもとにお話を伺います。</li></ul></div></header>
+<form id="f" novalidate></form>
+<div class="end"><p>すべて入力できたら、回答をまとめてください。</p><div class="r"><button class="k" id="go" type="button">回答をまとめる</button><button id="cl" type="button">入力をすべて消す</button></div><p class="er" id="ge" role="alert"></p></div>
+</main>
+<dialog id="d"><div><h2>回答がまとまりました</h2><p id="dm">この確認版には送信の機能がありません。下の文章をコピーするか、ファイルに保存してください。</p><textarea id="o" readonly aria-label="まとめた回答"></textarea><div class="op"><button class="k" id="cp" type="button">コピーする</button><button id="sv" type="button">ファイルに保存する</button><button id="x" type="button">閉じる</button></div><p id="ms" role="status"></p></div></dialog>
+<script>
+const Q=[
+{h:'お名前とご連絡先',q:[{k:'name',t:'text',l:'お名前'},{k:'mail',t:'email',l:'メールアドレス'}]},
+{h:'1. 使っているAIとエージェント',p:'いま実際に使っているものを選んでください。',q:[
+ {k:'ai',t:'radio',l:'メインで使っているAI',o:['Claude','ChatGPT','Gemini','その他'],s:'いちばんよく使うものを1つ選んでください。'},
+ {k:'plan',t:'radio',l:'そのAIの契約プラン',o:['無料','有料（月額3,000円前後）','有料（それより上のプラン）','APIの従量課金']},
+ {k:'agent',t:'check',l:'使っているAIエージェント',o:['Claude Code','Codex','Cursor','GitHub Copilot','Gemini CLI','その他','使っていない'],s:'ファイルの作成や編集まで任せられるものを指します。複数選べます。'},
+ {k:'freq',t:'radio',l:'エージェントを使う頻度',o:['ほぼ毎日','週に数回','月に数回','使っていない']},
+ {k:'task',t:'area',l:'直近1か月で、AIに任せた制作の仕事を1つ教えてください',s:'何を頼んだか、うまくいかなかった所、自分の手で直した所を書いてください。',c:200}]},
+{h:'2. AIを使って作ったもの',p:'1つ以上、3つまで。ホームページやLPなど、Webで見られるものがあれば優先してください。PDFや画像は、Googleドライブなどに置いて共有リンクを載せてください（「リンクを知っている全員が閲覧可」に設定をお願いします）。公開の許可がない案件は載せないでください。',works:3},
+{h:'3. AIエージェントの仕組み',p:'短い記述問題です。正確な用語よりも、実際にどう使っているかを知りたいです。',q:[
+ {k:'md',t:'area',l:'CLAUDE.md や AGENTS.md のような .md ファイルは、何のために置きますか？',s:'ご自身なら何を書き、何を書かないかも教えてください。',c:150},
+ {k:'model',t:'area',l:'AIのモデルは、どのように使い分けていますか？',s:'性能の高いモデルと軽いモデルについて、どんな作業にどちらを使うかと、その理由を書いてください。',c:150},
+ {k:'local',t:'area',l:'エージェントにパソコンの中のファイルを触らせるのと、ブラウザのチャットで使うのとでは、何が違いますか？',s:'できることの違いと、触らせるときに気をつけていることを書いてください。',c:150},
+ {k:'ctx',t:'area',l:'やり取りが長くなり、最初に伝えた決まりをAIが守らなくなりました。なぜ起きて、どう対処しますか？',c:150},
+ {k:'check',t:'area',l:'エージェントから「LPの修正が終わりました。確認済みです」と報告が来ました。提出する前に、何をどう確かめますか？',c:150}]}];
+const F=document.querySelector('#f'),$=s=>document.querySelector(s),K='ai-skill-check',E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const RQ='<span class="rq">必須</span>',items=[];
+const field=q=>{items.push(q);const id='q-'+q.k;
+ if(q.t=='radio'||q.t=='check')return `<fieldset class="q" data-k="${q.k}"><legend>${q.l}${RQ}</legend>${q.s?`<small>${q.s}</small>`:''}<div class="op">${q.o.map(o=>`<label><input type="${q.t=='radio'?'radio':'checkbox'}" name="${q.k}" value="${o}">${o}</label>`).join('')}</div>${q.o.includes('その他')?`<input class="ot" type="text" name="${q.k}_other" placeholder="その他の名前" aria-label="その他の名前" hidden>`:''}</fieldset>`;
+ return `<div class="q" data-k="${q.k}"><label for="${id}">${q.l}${RQ}</label>${q.s?`<small>${q.s}</small>`:''}${q.t=='area'?`<textarea id="${id}" name="${q.k}"></textarea><p class="ct"><span>0</span>字（目安 ${q.c}字以上）</p>`:`<input id="${id}" type="${q.t}" name="${q.k}" autocomplete="${q.t=='email'?'email':'name'}">`}</div>`};
+const KD=['ホームページ','LP','Webアプリ・ツール','資料・PDF','画像・動画','その他'];
+const work=i=>`<div class="wk" data-w="${i}"><h3>${i}つ目${i==1?RQ:'（任意）'}</h3>${[['url','URL',`<input id="w${i}url" type="url" name="w${i}_url" placeholder="https://" inputmode="url">`],['kind','種類',`<select id="w${i}kind" name="w${i}_kind"><option value="">選んでください</option>${KD.map(k=>`<option>${k}</option>`).join('')}</select>`],['ai','使ったAI・エージェント',`<input id="w${i}ai" type="text" name="w${i}_ai">`],['role','AIに任せた所と、自分でやった所',`<textarea id="w${i}role" name="w${i}_role"></textarea>`]].map(([k,l,h])=>`<div class="f" data-f="w${i}_${k}"><label for="w${i}${k}">${l}</label>${h}</div>`).join('')}</div>`;
+F.innerHTML=Q.map(s=>`<section><h2>${s.h}</h2>${s.p?`<p>${s.p}</p>`:''}${s.works?[1,2,3].map(work).join(''):s.q.map(field).join('')}</section>`).join('');
+const V=n=>{const e=F.elements[n];if(!e)return'';if(e.length&&e[0]&&e[0].type=='checkbox')return[...e].filter(x=>x.checked).map(x=>x.value).join('、');return(e.value||'').trim()};
+const wv=i=>['url','kind','ai','role'].map(k=>V(`w${i}_${k}`)),okU=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)&&x.hostname.includes('.')}catch(e){return false}};
+function errs(){const r=[];for(const q of items){const v=V(q.k);if(!v)r.push([q.k,q.o?'選んでください。':'入力してください。']);else if(q.t=='email'&&!/^\S+@\S+\.\S+$/.test(v))r.push([q.k,'メールアドレスの形を確かめてください。']);else if(v.includes('その他')&&q.o&&!V(q.k+'_other'))r.push([q.k,'その他の名前を入力してください。']);else if(q.k=='agent'&&v.includes('使っていない')&&v!='使っていない')r.push([q.k,'「使っていない」は、ほかと一緒に選べません。'])}
+ for(const i of[1,2,3]){const w=wv(i);if(i>1&&!w.some(Boolean))continue;['url','kind','ai','role'].forEach((k,j)=>{if(!w[j])r.push([`w${i}_${k}`,k=='kind'?'選んでください。':'入力してください。']);else if(k=='url'&&!okU(w[j]))r.push([`w${i}_url`,'https:// から始まるURLを入力してください。'])})}return r}
+function upd(){F.querySelectorAll('.ot').forEach(e=>{e.hidden=!V(e.name.replace('_other','')).includes('その他')});F.querySelectorAll('.q textarea').forEach(t=>t.parentNode.querySelector('.ct span').textContent=[...t.value.trim()].length);
+ const all=items.length+4,bad=new Set(errs().map(e=>e[0]).filter(k=>!/^w[23]_/.test(k))).size;$('#n').textContent=`回答 ${all-bad} / ${all}`;$('#g').max=all;$('#g').value=all-bad}
+const save=()=>{const o={};for(const e of F.elements){if(!e.name)continue;if(e.type=='checkbox')(o[e.name]??=[]),e.checked&&o[e.name].push(e.value);else if(e.type=='radio'){if(e.checked)o[e.name]=e.value}else o[e.name]=e.value}try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');for(const e of F.elements)if(e.name in o){if(e.type=='checkbox')e.checked=o[e.name].includes(e.value);else if(e.type=='radio')e.checked=o[e.name]==e.value;else e.value=o[e.name]}}catch(e){}
+const clr=b=>{if(!b)return;b.classList.remove('bad');b.querySelector('.er')?.remove();b.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))};
+F.oninput=F.onchange=e=>{clr(e.target.closest('[data-k],[data-f]'));save();upd()};F.onsubmit=e=>e.preventDefault();
+function text(){let s='AIスキルチェック 回答\n';for(const c of Q){s+=`\n■ ${c.h}\n`;if(c.works){for(const i of[1,2,3]){const w=wv(i);if(w.some(Boolean))s+=`\n【${i}つ目】\nURL：${w[0]}\n種類：${w[1]}\n使ったAI：${w[2]}\n任せた所・自分でやった所：\n${w[3]}\n`}}else for(const q of c.q){let v=V(q.k);const o=V(q.k+'_other');if(q.o&&v.includes('その他')&&o)v=v.replace('その他',`その他（${o}）`);s+=q.t=='area'?`\nQ. ${q.l}\n${v}\n`:`${q.l}：${v}\n`}}return s}
+$('#go').onclick=()=>{F.querySelectorAll('.bad').forEach(clr);const r=errs(),done=new Set;for(const[k,m]of r){const b=F.querySelector(`[data-k="${k}"],[data-f="${k}"]`);if(done.has(k))continue;done.add(k);b.classList.add('bad');b.insertAdjacentHTML('beforeend',`<p class="er">${m}</p>`);b.querySelectorAll('input,textarea,select').forEach(x=>x.setAttribute('aria-invalid','true'))}
+ $('#ge').textContent=r.length?`入力が必要な所が${r.length}か所あります。`:'';if(r.length){const b=F.querySelector('.bad');b.scrollIntoView({block:'center'});b.querySelector('input,textarea,select').focus({preventScroll:true});return}$('#o').value=text();$('#ms').textContent='';$('#d').showModal();$('#o').scrollTop=0};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#o').value);$('#ms').textContent='コピーしました。'}catch(e){$('#o').select();$('#ms').textContent='自動でコピーできませんでした。選択された文章をコピーしてください。'}};
+$('#sv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#o').value],{type:'text/plain'}));a.download='AIスキルチェック_回答.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#x').onclick=()=>$('#d').close();
+$('#cl').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと消えます';setTimeout(()=>{delete b.dataset.ok;b.textContent='入力をすべて消す'},4000);return}localStorage.removeItem(K);F.reset();F.querySelectorAll('.bad').forEach(clr);$('#ge').textContent='';upd();scrollTo(0,0)};
+upd();
+</script></body></html>
